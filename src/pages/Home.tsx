@@ -2,13 +2,13 @@ import { ArrowRight, ArrowUpRight, Leaf, MessageCircle, ShoppingBasket, Sparkles
 import { Link } from 'react-router-dom';
 import { useStore } from '../context';
 import { Hero } from '../components/HeroExperience';
-import { MarketRibbon, MarketEdits, EditorialImage } from '../components/MarketMotion';
+import { MarketEdits, EditorialImage } from '../components/MarketMotion';
 import { ProductCard } from '../components/ProductCard';
 import { ProductImage } from '../components/Image';
 import { FAQ } from './Info';
 export function Home() {
  const {config,meta,home}=useStore();
- return <><Hero/><MarketRibbon/><MarketEdits/>
+ return <><Hero/><MarketEdits/>
  {config.sections.categories&&<section id="categories" className="section-shell categories-section" data-reveal><div className="section-heading"><div><div className="eyebrow">WANDER A LITTLE</div><h2>Follow your appetite.</h2></div><Link className="text-link" to="/shop">Shop everything <ArrowUpRight size={17}/></Link></div><div className="category-grid">{meta.categories.slice(0,6).map(c=><Link className="category-card" key={c.id} to={`/category/${c.id}`}><div className="category-image" style={{background:c.color}}><ProductImage src={c.image} alt={c.name}/><span className="category-arrow"><ArrowUpRight size={18}/></span></div><h3>{c.name}</h3></Link>)}</div><Link className="more-categories" to="/shop">Plus snacks, frozen favourites & things for the home <ArrowRight size={15}/></Link></section>}
  {config.sections.featured&&<section className="section-shell featured-section" data-reveal><div className="section-heading"><div><div className="eyebrow">MEET YOUR NEXT FAVOURITES</div><h2>Meet your next favourites.</h2></div><Link to="/shop?featured=1" className="text-link">See the full shelf <ArrowUpRight size={17}/></Link></div><div className="product-grid home-products">{home.slice(0,4).map((p,i)=><ProductCard key={p.id} product={p} index={i}/>)}</div></section>}
  {config.sections.editorial&&<section className="editorial section-shell" data-reveal><EditorialImage src={config.hero.editorialImage || config.hero.image}/><div className="editorial-copy"><span className="eyebrow">FROM A FEW GOOD INGREDIENTS</span><h2>A little of this.<br/><em>A lovely meal.</em></h2><p>You don’t always need a recipe. A handful of vegetables, a good loaf, something to drizzle. Sometimes dinner is already in your basket.</p><Link className="btn" to="/shop?collection=tonights-dinner">Find tonight’s ingredients <ArrowRight size={18}/></Link><Sprout className="editorial-sprout" size={105} strokeWidth={.65}/></div></section>}

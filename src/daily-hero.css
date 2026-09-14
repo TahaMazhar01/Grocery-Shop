@@ -72,3 +72,17 @@
  .daily-pick{padding:15px 0;border-left:0;border-top:1px solid #d7dcc6;gap:17px}.daily-pick img{height:59px;width:64px}.daily-pick>a{gap:17px}.daily-pick>a>div{flex-direction:row;align-items:center;flex-wrap:wrap;column-gap:12px;row-gap:5px;flex:1}.daily-pick a span{width:100%;font-size:13px}.daily-pick small{font-size:10px}.daily-pick strong{font-size:12px}.daily-pick>button{height:36px;width:36px}
 }
 @media(prefers-reduced-motion:reduce){.daily-hero-photo,.daily-note{animation:none;will-change:auto}.daily-scene{transform:none;transition:none}.daily-pick img,.daily-pick>button,.daily-shop,.daily-shop>span{transition:none}}
+
+/* Keep the catalog entrance compact so products lead the page. */
+.shop-page .shop-heading{padding:0 0 24px;margin-bottom:24px}
+.shop-page .shop-heading h1{font-size:clamp(32px,3.5vw,48px);margin:0 0 10px;letter-spacing:-1.5px}
+.shop-page .shop-heading p{margin:0;max-width:640px}
+@media(max-width:760px){.shop-page .shop-heading{padding-bottom:18px;margin-bottom:18px}.shop-page .shop-heading h1{font-size:32px}}
+/* Category navigation occupies its own row without crowding search and basket. */
+.header{height:auto}
+.header .header-inner{height:auto;min-height:96px;flex-wrap:wrap;gap:0 24px;padding-top:18px;padding-bottom:0}
+.header .header-actions{margin-left:auto}
+.header .category-nav{display:flex;order:3;flex:0 0 100%;min-width:0;gap:28px;overflow-x:auto;white-space:nowrap;border-top:1px solid var(--line);margin-top:18px;padding:0;scrollbar-width:thin}
+.header .category-nav a{flex-shrink:0;padding:17px 0;font-size:12px}
+@media(max-width:1000px){.header .header-inner{min-height:80px;padding-top:14px}.header .category-nav{gap:24px;margin-top:14px}.header .category-nav a{font-size:11px;padding:14px 0}}
+@media(max-width:760px){.header .header-inner{gap:0 10px}.header .category-nav{gap:22px}.header .category-nav a{font-size:11px}.header .header-actions{gap:5px}}

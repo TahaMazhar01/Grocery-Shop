@@ -1,22 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Pause, Play, Plus, Sprout } from 'lucide-react';
+import { ArrowRight, Check, Plus, Sprout } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../context';
 import { ProductImage } from './Image';
-import { WhatsAppIcon } from './Layout';
-import { readLocal, writeLocal } from '../lib/files';
-import { canBuy, whatsappLink } from '../lib/catalog';
+
+
+import { canBuy } from '../lib/catalog';
 
 export function Hero() {
   const { config, home, format, add } = useStore();
   const root = useRef<HTMLElement>(null);
   const feedbackTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [paused, setPaused] = useState(() => readLocal('mb-motion-paused', false));
   const [reduced, setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [added, setAdded] = useState('');
-  const motion = !paused && !reduced;
+  const motion = !reduced;
   const picks = home.filter(p => p.active && p.image).slice(0, 3);
-  const contact = whatsappLink(config.whatsapp, `Hello ${config.brand}! I'd like to ask about your groceries.`);
 
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)');
@@ -27,8 +25,7 @@ export function Hero() {
 
   useEffect(() => {
     document.documentElement.dataset.motion = motion ? 'on' : 'paused';
-    writeLocal('mb-motion-paused', paused);
-  }, [motion, paused]);
+  }, [motion]);
 
   useEffect(() => () => { if (feedbackTimer.current) clearTimeout(feedbackTimer.current); }, []);
 
@@ -78,14 +75,9 @@ export function Hero() {
           <p className="daily-kicker"><span /><span>{config.hero.eyebrow}</span></p>
           <h1 id="daily-hero-title"><span>{config.hero.title}</span><em>{config.hero.italicTitle}</em></h1>
           <p className="daily-description">{config.hero.description}</p>
-          <div className="daily-actions">
-            <Link to="/shop" className="daily-shop">Explore the shop <span><ArrowUpRight size={22} /></span></Link>
-            {contact ? <a className="daily-contact" href={contact} target="_blank" rel="noopener noreferrer"><WhatsAppIcon size={19} /> Ask us on WhatsApp</a> : <Link to="/contact" className="daily-contact">Ask us a question <ArrowRight size={17} /></Link>}
-          </div>
           <div className="daily-shelf-links"><Link to="/category/vegetables">Fresh produce</Link><span> / </span><Link to="/category/bakery">Daily bread</Link><span> / </span><Link to="/category/pantry">Pantry favourites</Link></div>
         </div>
         <div className="daily-note" aria-hidden="true"><Sprout size={21} /><span>Good food.<br /><em>Everyday joy.</em></span></div>
-        <button className="daily-motion" aria-label={paused ? 'Play animation' : 'Pause animation'} aria-pressed={!paused} disabled={reduced} onClick={() => setPaused(value => !value)}>{reduced || paused ? <Play size={14} /> : <Pause size={14} />}<span>{reduced ? 'Reduced motion' : paused ? 'Motion paused' : 'Pause motion'}</span></button>
       </div>
     </div>
     {picks.length > 0 && <div className="daily-picks section-shell">

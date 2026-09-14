@@ -1,9 +1,9 @@
 {
-  "brand": "Market & Basket",
+  "brand": "Queen Mart",
   "tagline": "Good food. Good days.",
   "currency": "PKR",
   "locale": "en-PK",
-  "whatsapp": "17373075495",
+  "whatsapp": "923333604225",
   "email": "",
   "serviceArea": "",
   "siteUrl": "",
@@ -21,12 +21,7 @@
   },
   "navigation": [
     {
-      "label": "Home",
-      "href": "/"
-    },
-    {
-      "label": "Shop all",
-      "href": "/shop"
+      "label": "Shop all", "href": "/"
     },
     {
       "label": "Our story",
