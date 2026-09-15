@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { isHTTPS, isLocalPath } from './settings';
 import type { Catalog, CartItem, Product, SearchItem, Variant } from '../types';
 
-const safeImage = z.string().refine(v => v === '' || isHTTPS(v) || isLocalPath(v), 'Use a valid HTTPS image URL or a /images/ path.');
+const safeImage = z.string().trim().refine(v => v === '' || isHTTPS(v) || isLocalPath(v), 'Use a valid HTTPS image URL or a /images/ path.');
 const availability = z.enum(['available', 'unavailable', 'unknown']);
 const price = z.number().finite().min(0).max(1_000_000_000);
 const stock = z.number().int().min(0).nullable();

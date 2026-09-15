@@ -11,3 +11,5 @@ import './daily-hero.css';
 import App from './App';
 import { StoreProvider } from './context';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><BrowserRouter><StoreProvider><App/></StoreProvider></BrowserRouter></React.StrictMode>);
+
+import './product-images.css';

@@ -86,3 +86,10 @@
 .header .category-nav a{flex-shrink:0;padding:17px 0;font-size:12px}
 @media(max-width:1000px){.header .header-inner{min-height:80px;padding-top:14px}.header .category-nav{gap:24px;margin-top:14px}.header .category-nav a{font-size:11px;padding:14px 0}}
 @media(max-width:760px){.header .header-inner{gap:0 10px}.header .category-nav{gap:22px}.header .category-nav a{font-size:11px}.header .header-actions{gap:5px}}
+/* Display the selected artwork without its transparent outer margins. */
+.header .queen-brand,.footer .queen-brand{display:inline-flex;align-items:center;flex-shrink:0;gap:0;text-decoration:none}
+.header .queen-brand>.queen-logo-frame,.footer .queen-brand>.queen-logo-frame{position:relative;display:block;width:240px;aspect-ratio:1358/320;overflow:hidden}
+.queen-brand .queen-logo-image{position:absolute;width:130.6333%;max-width:none;height:auto;left:-15.9057%;top:-83.125%;display:block}
+.footer .queen-brand{background:#faf6e8;padding:12px 16px;border-radius:12px;width:fit-content}
+@media(max-width:760px){.header .queen-brand>.queen-logo-frame{width:165px}.footer .queen-brand>.queen-logo-frame{width:220px}}
+@media(max-width:380px){.header .queen-brand>.queen-logo-frame{width:145px}}

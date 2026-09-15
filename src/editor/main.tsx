@@ -6,3 +6,5 @@ import '@fontsource-variable/fraunces/standard-italic.css';
 import '../styles.css';
 import EditorApp from './EditorApp';
 ReactDOM.createRoot(document.getElementById('root')!).render(<React.StrictMode><EditorApp/></React.StrictMode>);
+
+import '../product-images.css';

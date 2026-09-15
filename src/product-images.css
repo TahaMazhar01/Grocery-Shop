@@ -1,0 +1,9 @@
+/* All catalog photos preserve their proportions and original colours. */
+img.product-photo{object-fit:contain;object-position:center;mix-blend-mode:normal;mask-image:none}
+.product-visual,.detail-image{background:#fff}
+.product-visual>a>img.product-photo,.product-visual>a>img.product-photo[src],.detail-image>img.product-photo,.detail-image>img.product-photo[src]{width:100%;height:100%;object-fit:contain;object-position:center;padding:clamp(10px,2vw,22px);mix-blend-mode:normal;mask-image:none;transform:none}
+.product-card:hover .product-visual>a>img.product-photo{transform:none}
+.category-image>img.product-photo{object-fit:contain;mask-image:none;mix-blend-mode:normal}
+.image-thumbnails img.product-photo{width:100%;height:100%;object-fit:contain;padding:5px;background:#fff}
+img.product-photo{max-width:100%}
+.image-placeholder{overflow:hidden;text-align:center}
