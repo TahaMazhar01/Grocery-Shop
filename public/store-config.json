@@ -4,12 +4,12 @@
   "currency": "PKR",
   "locale": "en-PK",
   "whatsapp": "923333604225",
-  "email": "",
-  "serviceArea": "",
+  "email": "contact@queenmart.pk",
+  "serviceArea": "Karachi and surrounding delivery areas",
   "siteUrl": "",
   "demo": true,
-  "announcement": "A little inspiration. A lot of good food.",
-  "deliveryNote": "Ask us about availability, delivery areas, and charges before placing your order.",
+  "announcement": "Fresh groceries delivered right to your door · Cash on Delivery available",
+  "deliveryNote": "Orders are delivered via Cash on Delivery (COD). Final weight for loose items and delivery charges will be confirmed in your WhatsApp order confirmation.",
   "colors": {
     "green": "#1b5134",
     "cream": "#f7f7eb",
@@ -21,11 +21,16 @@
   },
   "navigation": [
     {
-      "label": "Shop all", "href": "/"
+      "label": "Shop all",
+      "href": "/"
     },
     {
       "label": "Our story",
       "href": "/about"
+    },
+    {
+      "label": "Delivery & Ordering",
+      "href": "/delivery"
     }
   ],
   "sections": {
